@@ -12,10 +12,16 @@ Requirements: Node.js 18+ and MongoDB. In `server`, run `npm install`, copy `.en
 Demo accounts all use `AccessFlow123!`: `admin@accessflow.demo`, `manager@accessflow.demo`, `evan@accessflow.demo`, and `riley@accessflow.demo`. Registration always creates an employee. Demo credentials are for local development only.
 
 ## Screenshots
-Screenshots are not included yet. Capture Dashboard, Approval Queue, and Audit Log after running the app and add them here before submission.
+Include three screenshots in your submission (or link a short demo video):
+
+- **Employee Dashboard:** sign in as `evan@accessflow.demo` and show the request list and status filter. Save as `docs/screenshots/dashboard.png`.
+- **Manager Approval Queue:** sign in as `manager@accessflow.demo` and show pending requests. Save as `docs/screenshots/approval-queue.png`.
+- **Admin Audit Log:** sign in as `admin@accessflow.demo` and show the recorded create/review events. Save as `docs/screenshots/audit-log.png`.
+
+These screenshots are not included yet. Add them to the paths above and embed them here before submitting, or include a link to a short demo video.
 
 ## Testing and known limitations
 Run `cd server && npm test`. Supertest coverage uses mongodb-memory-server and exercises health/404, registration/login, request scoping, approval, duplicate approval, self-review, and admin-only audit. App policy is static in `server/src/policies/apps.js`; no email notifications, downstream app integration, account recovery, or admin user management exists. Token revocation is not supported. Request mutation and audit creation are separate writes; production deployment should use transactions.
 
 ## Code0 usage
-See `CODE0_LOG.md` for scaffold, Test Writer, Bug Hunter, validation-schema, and PR Reviewer activities.
+See [CODE0_LOG.md](CODE0_LOG.md) for four Code0 activities, the prompts used, how they helped, and what was independently checked. The project scaffold predates those activities and is not claimed as Code0 work.
