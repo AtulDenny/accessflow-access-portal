@@ -1,0 +1,2 @@
+const AuditLog = require('../models/AuditLog');
+exports.list = async (req,res) => { const page=Math.max(1,Number(req.query.page)||1), limit=Math.min(100,Math.max(1,Number(req.query.limit)||25)); const [items,total]=await Promise.all([AuditLog.find().populate('actor','name email role').populate('request').sort({createdAt:-1}).skip((page-1)*limit).limit(limit),AuditLog.countDocuments()]); res.json({items,page,limit,total,pages:Math.ceil(total/limit)}); };

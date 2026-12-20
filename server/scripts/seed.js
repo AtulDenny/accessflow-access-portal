@@ -1,0 +1,3 @@
+require('dotenv').config();
+const mongoose=require('mongoose'), bcrypt=require('bcryptjs'); const User=require('../src/models/User');
+(async()=>{await mongoose.connect(process.env.MONGO_URI); const password=await bcrypt.hash('AccessFlow123!',12); const users=[['Admin User','admin@accessflow.demo','admin'],['Morgan Manager','manager@accessflow.demo','manager'],['Evan Employee','evan@accessflow.demo','employee'],['Riley Employee','riley@accessflow.demo','employee']]; for(const [name,email,role] of users) await User.updateOne({email},{ $set:{name,email,password,role} },{upsert:true}); console.log('Seeded demo users (password: AccessFlow123!)'); await mongoose.disconnect();})().catch(e=>{console.error(e);process.exit(1)});

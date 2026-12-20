@@ -6,6 +6,9 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const asyncHandler = require('./utils/asyncHandler');
 const errorHandler = require('./middleware/errorHandler');
+const authRoutes = require('./routes/auth');
+const requestRoutes = require('./routes/requests');
+const auditRoutes = require('./routes/audit');
 
 const app = express();
 
@@ -25,6 +28,10 @@ app.use(express.json({ limit: '2mb' }));
 app.get('/api/health', asyncHandler(async (req, res) => {
   res.status(200).json({ status: 'ok' });
 }));
+
+app.use('/api/auth', authRoutes);
+app.use('/api/requests', requestRoutes);
+app.use('/api/audit', auditRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {
