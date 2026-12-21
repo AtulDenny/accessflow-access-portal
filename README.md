@@ -12,13 +12,22 @@ Requirements: Node.js 18+ and MongoDB. In `server`, run `npm install`, copy `.en
 Demo accounts all use `AccessFlow123!`: `admin@accessflow.demo`, `manager@accessflow.demo`, `evan@accessflow.demo`, and `riley@accessflow.demo`. Registration always creates an employee. Demo credentials are for local development only.
 
 ## Screenshots
-Include three screenshots in your submission (or link a short demo video):
+The screenshots below show request creation, employee and manager dashboards, the empty state, and the approval queue.
 
-- **Employee Dashboard:** sign in as `evan@accessflow.demo` and show the request list and status filter. Save as `docs/screenshots/dashboard.png`.
-- **Manager Approval Queue:** sign in as `manager@accessflow.demo` and show pending requests. Save as `docs/screenshots/approval-queue.png`.
-- **Admin Audit Log:** sign in as `admin@accessflow.demo` and show the recorded create/review events. Save as `docs/screenshots/audit-log.png`.
+### Employee dashboard
+![Employee dashboard showing access requests](docs/screenshots/employee-dashboard.png)
 
-These screenshots are not included yet. Add them to the paths above and embed them here before submitting, or include a link to a short demo video.
+### Manager dashboard
+![Manager dashboard showing an access request](docs/screenshots/manager-dashboard.png)
+
+### New request form
+![New access request form](docs/screenshots/new-request-form.png)
+
+### Approval queue
+![Approval queue with approve and reject actions](docs/screenshots/approval-queue.png)
+
+### Empty dashboard state
+![Dashboard empty state](docs/screenshots/empty-dashboard.png)
 
 ## Testing and known limitations
 Run `cd server && npm test`. Supertest coverage uses mongodb-memory-server and exercises health/404, registration/login, request scoping, approval, duplicate approval, self-review, and admin-only audit. App policy is static in `server/src/policies/apps.js`; no email notifications, downstream app integration, account recovery, or admin user management exists. Token revocation is not supported. Request mutation and audit creation are separate writes; production deployment should use transactions.
